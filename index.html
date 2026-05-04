@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expérience CESE</title>
+
+<style>
+:root{
+    --bg1:#061a40;
+    --bg2:#0f4c81;
+    --bg3:#1e88e5;
+    --card:rgba(255,255,255,0.12);
+    --card-border:rgba(255,255,255,0.18);
+    --text:#ffffff;
+    --muted:rgba(255,255,255,0.82);
+    --accent:#ffeb3b;
+    --accent2:#8be9fd;
+    --shadow:0 18px 50px rgba(0,0,0,0.25);
+    --radius:22px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+    margin:0;
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(139,233,253,0.22), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,235,59,0.18), transparent 25%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+    min-height:100vh;
+}
+
+.container{
+    width:min(1100px, 92%);
+    margin:0 auto;
+}
+
+header{
+    padding:80px 0 40px;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.18);
+    backdrop-filter:blur(10px);
+    font-size:0.95rem;
+    margin-bottom:18px;
+}
+
+h1{
+    margin:0;
+    font-size:clamp(2.3rem, 5vw, 4.5rem);
+    line-height:1.05;
+}
+
+.subtitle{
+    margin:16px auto 0;
+    max-width:760px;
+    color:var(--muted);
+    font-size:1.1rem;
+    line-height:1.7;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap:20px;
+    padding-bottom:50px;
+}
+
+.card{
+    grid-column:span 12;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    backdrop-filter:blur(16px);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px;
+    overflow:hidden;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 22px 60px rgba(0,0,0,0.3);
+    background:rgba(255,255,255,0.15);
+}
+
+.card h2{
+    margin-top:0;
+    margin-bottom:12px;
+    font-size:1.55rem;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.75;
+    margin-bottom:0;
+}
+
+.two-col{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:18px;
+    align-items:center;
+}
+
+.pill-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:16px;
+}
+
+.pill{
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.14);
+    color:#fff;
+    font-size:.92rem;
+}
+
+button{
+    appearance:none;
+    border:none;
+    border-radius:14px;
+    padding:12px 16px;
+    margin:8px 8px 0 0;
+    cursor:pointer;
+    font-weight:700;
+    color:#08284f;
+    background:linear-gradient(135deg, #ffffff, #e7f4ff);
+    box-shadow:0 10px 18px rgba(0,0,0,0.12);
+    transition:transform .2s ease, filter .2s ease;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.03);
+}
+
+button.secondary{
+    background:linear-gradient(135deg, #ffd54f, #ffeb3b);
+}
+
+button.ghost{
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.18);
+}
+
+.center{ text-align:center; }
+
+.bar{
+    width:100%;
+    height:12px;
+    background:rgba(255,255,255,0.16);
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:18px;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg, #ffeb3b, #8be9fd);
+    transition:width .35s ease;
+}
+
+.small{
+    font-size:.95rem;
+    color:rgba(255,255,255,0.75);
+}
+
+.kpi{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:18px;
+}
+
+.kpi div{
+    padding:16px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.14);
+    text-align:center;
+}
+
+.kpi strong{
+    display:block;
+    font-size:1.5rem;
+    margin-bottom:6px;
+}
+
+.timeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    margin-top:16px;
+}
+
+.timeline span{
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.16);
+}
+
+.quote{
+    margin-top:16px;
+    padding:16px 18px;
+    border-left:4px solid var(--accent);
+    background:rgba(255,255,255,0.10);
+    border-radius:16px;
+    color:#fff;
+}
+
+svg{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:18px;
+    margin-top:18px;
+}
+
+audio{
+    width:100%;
+    margin-top:14px;
+}
+
+#answers{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:14px;
+}
+
+#answers button{
+    width:100%;
+    margin:0;
+}
+
+footer{
+    padding:20px 0 50px;
+    text-align:center;
+    color:rgba(255,255,255,0.72);
+    font-size:.95rem;
+}
+
+@media (min-width: 860px){
+    .span-6{ grid-column:span 6; }
+    .span-7{ grid-column:span 7; }
+    .span-5{ grid-column:span 5; }
+    .span-4{ grid-column:span 4; }
+    .span-8{ grid-column:span 8; }
+}
+
+@media (max-width: 700px){
+    .card{ padding:22px; }
+    .two-col, .kpi{ grid-template-columns:1fr; }
+    header{ padding-top:60px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <header>
+        <div class="badge">🎤 Expérience citoyenne au CESE</div>
+        <h1>Inside Democracy</h1>
+        <p class="subtitle">
+            Une page interactive en français pour découvrir le CESE, la parole citoyenne et le rôle du débat dans une démocratie moderne.
+        </p>
+    </header>
+
+    <main class="grid">
+        <section class="card span-7">
+            <h2>🎬 Ouverture interactive</h2>
+            <p>
+                Bienvenue dans une expérience immersive autour du CESE. Cette page mélange découverte, audio, jeu, récit et réflexion pour montrer
+                comment la participation citoyenne peut prendre plusieurs formes dans la démocratie.
+            </p>
+
+            <div class="pill-row">
+                <span class="pill">Immersion</span>
+                <span class="pill">Débat</span>
+                <span class="pill">Voix citoyennes</span>
+                <span class="pill">Multimédia</span>
+            </div>
+
+            <svg viewBox="0 0 900 160" aria-label="Illustration immersive">
+                <defs>
+                    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8be9fd"/>
+                        <stop offset="100%" stop-color="#ffeb3b"/>
+                    </linearGradient>
+                </defs>
+                <rect width="900" height="160" rx="22" fill="rgba(255,255,255,0.12)"></rect>
+                <circle cx="120" cy="80" r="26" fill="white"></circle>
+                <circle cx="220" cy="80" r="18" fill="url(#g1)"></circle>
+                <circle cx="300" cy="80" r="26" fill="white"></circle>
+                <path d="M420 110 C480 40, 560 40, 620 110" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <rect x="670" y="48" width="150" height="64" rx="16" fill="rgba(255,255,255,0.16)"></rect>
+                <text x="700" y="87" fill="white" font-size="22" font-family="Segoe UI, sans-serif">Débat</text>
+            </svg>
+        </section>
+
+        <section class="card span-5">
+            <h2>📌 Repères utiles</h2>
+            <p>
+                Le CESE est un lieu important de participation citoyenne. Il accueille des consultations, des conventions citoyennes
+                et des pétitions pour rapprocher les citoyens des décisions publiques.
+            </p>
+
+            <div class="kpi">
+                <div><strong>3e</strong><span class="small">assemblée</span></div>
+                <div><strong>175</strong><span class="small">membres</span></div>
+                <div><strong>16+</strong><span class="small">pétitions possibles</span></div>
+            </div>
+        </section>
+
+        <section class="card span-6">
+            <h2>🎧 Zone audio</h2>
+            <p>
+                L’audio sert ici de point d’entrée : on écoute, puis on découvre le sens du message dans la démocratie.
+            </p>
+
+            <audio controls>
+                <source src="audio.mp3" type="audio/mpeg">
+                Votre navigateur ne peut pas lire l’audio.
+            </audio>
+
+            <div class="quote" id="audioMessage">
+                Clique pour afficher l’idée principale du discours.
+            </div>
+
+            <button class="secondary" onclick="showIdea()">Résumer le message</button>
+        </section>
+
+        <section class="card span-6 center">
+            <h2>🎮 Quiz dynamique</h2>
+            <p id="quizIntro">Réponds aux questions pour découvrir ton style de participation citoyenne.</p>
+
+            <div id="quizBox">
+                <p id="question"></p>
+                <div id="answers"></div>
+
+                <div class="bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+
+                <p id="result" style="margin-top:16px;"></p>
+            </div>
+
+            <button class="secondary" onclick="restartQuiz()">Recommencer</button>
+        </section>
+
+        <section class="card span-6 center">
+            <h2>🧠 Choix de débat</h2>
+            <p>Chaque réponse change la manière dont tu participes à la discussion.</p>
+
+            <button class="ghost" onclick="simulate('silent')">Observer sans parler</button>
+            <button class="secondary" onclick="simulate('speak')">Prendre la parole</button>
+            <button class="ghost" onclick="simulate('listen')">Écouter puis répondre</button>
+
+            <p id="simResult" class="quote">Choisis une action pour voir la conséquence.</p>
+        </section>
+
+        <section class="card span-6">
+            <h2>📜 Timeline vivante</h2>
+            <p>
+                Cette frise raconte l’évolution de la démocratie française jusqu’à la participation citoyenne actuelle.
+            </p>
+
+            <div class="timeline">
+                <span>1789</span>
+                <span>→</span>
+                <span>République</span>
+                <span>→</span>
+                <span>2008</span>
+                <span>→</span>
+                <span>CESE</span>
+                <span>→</span>
+                <span>Citoyens</span>
+            </div>
+        </section>
+
+        <section class="card span-12">
+            <h2>💭 Témoignage final</h2>
+            <div class="two-col">
+                <div>
+                    <p>
+                        Cette partie transforme l’expérience en récit personnel. Elle montre comment un site multimédia peut transmettre une idée
+                        tout en gardant une dimension sensible, humaine et narrative.
+                    </p>
+                </div>
+                <div class="quote">
+                    “Participer, ce n’est pas seulement voter : c’est aussi écouter, débattre et proposer.”
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Projet interactif sur le CESE et la participation citoyenne.
+    </footer>
+</div>
+
+<script>
+function showIdea() {
+    document.getElementById("audioMessage").innerText = `Le texte explique que l’armée doit refléter la nation, notamment par sa diversité : une part importante de ses membres vient des Outre-mer, ce qui montre qu’elle est représentative de la société.
+
+Elle est aussi présentée comme un modèle de cohésion nationale. À travers la fraternité, les individus mettent leur personnalité au service d’un objectif commun plus grand, symbolisé par des valeurs collectives et le drapeau.
+
+Enfin, l’armée incarne l’unité : tous ses membres partagent un même socle de valeurs, appelé ici un code commun, basé sur les valeurs de la nation.`;
+}
+
+const quizData = [
+    {
+        question: "Tu arrives dans une réunion où chacun doit donner son avis. Que fais-tu ?",
+        answers: [
+            { text: "Je prends la parole dès que possible.", score: 20 },
+            { text: "J’écoute d’abord pour comprendre.", score: 15 },
+            { text: "J’attends un peu avant de parler.", score: 10 }
+        ]
+    },
+    {
+        question: "Quel rôle te ressemble le plus dans un groupe ?",
+        answers: [
+            { text: "Proposer des idées.", score: 20 },
+            { text: "Organiser le débat.", score: 18 },
+            { text: "Observer et analyser.", score: 15 }
+        ]
+    },
+    {
+        question: "Quand quelqu’un n’est pas d’accord avec toi, tu préfères...",
+        answers: [
+            { text: "Défendre ton point de vue calmement.", score: 20 },
+            { text: "Chercher un compromis.", score: 18 },
+            { text: "Réfléchir avant de répondre.", score: 15 }
+        ]
+    },
+    {
+        question: "La participation citoyenne sert surtout à...",
+        answers: [
+            { text: "Faire entendre les citoyens.", score: 20 },
+            { text: "Construire des solutions ensemble.", score: 18 },
+            { text: "Améliorer les décisions publiques.", score: 20 }
+        ]
+    },
+    {
+        question: "Au CESE, tu aimerais surtout...",
+        answers: [
+            { text: "Donner ton avis sur un sujet concret.", score: 20 },
+            { text: "Participer à une consultation en ligne.", score: 18 },
+            { text: "Débattre avec d’autres citoyens.", score: 20 }
+        ]
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const resultEl = document.getElementById("result");
+const progressEl = document.getElementById("progress");
+
+function loadQuestion() {
+    const q = quizData[currentQuestion];
+    questionEl.innerText = q.question;
+    answersEl.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        const btn = document.createElement("button");
+        btn.innerText = answer.text;
+        btn.onclick = () => selectAnswer(answer.score);
+        answersEl.appendChild(btn);
+    });
+
+    progressEl.style.width = ((currentQuestion / quizData.length) * 100) + "%";
+    resultEl.innerText = `Question ${currentQuestion + 1} sur ${quizData.length}`;
+}
+
+function selectAnswer(points) {
+    score += points;
+    currentQuestion++;
+
+    if (currentQuestion < quizData.length) {
+        loadQuestion();
+    } else {
+        showFinalResult();
+    }
+}
+
+function showFinalResult() {
+    answersEl.innerHTML = "";
+    questionEl.innerText = "Quiz terminé !";
+    progressEl.style.width = "100%";
+
+    let message = "";
+    if (score >= 90) {
+        message = "Tu as une forte aisance pour participer au débat public. Tu sais faire entendre ta voix.";
+    } else if (score >= 75) {
+        message = "Tu participes déjà bien et tu sais écouter tout en prenant position.";
+    } else if (score >= 55) {
+        message = "Tu progresses bien : avec un peu plus de pratique, tu gagneras encore en confiance.";
+    } else {
+        message = "Tu débutes, mais la participation se développe étape par étape.";
+    }
+
+    resultEl.innerText = message + " Score total : " + score;
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    loadQuestion();
+}
+
+function simulate(action) {
+    const text = document.getElementById("simResult");
+
+    if (action === "silent") {
+        text.innerText = "Tu observes la discussion, mais ton idée risque de ne pas être entendue.";
+    } else if (action === "speak") {
+        text.innerText = "Tu prends la parole et tu enrichis le débat avec ton point de vue.";
+    } else if (action === "listen") {
+        text.innerText = "Tu écoutes attentivement puis tu réponds avec plus de recul et de clarté.";
+    }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
